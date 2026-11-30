@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 12%;
+    --primary: 219 81% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 30% 96%;
+    --secondary-foreground: 219 60% 22%;
+    --muted: 210 25% 96%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 219 100% 96%;
+    --accent-foreground: 219 81% 30%;
+    --destructive: 356 72% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 22% 89%;
+    --input: 214 22% 88%;
+    --ring: 219 81% 39%;
+    --chart-1: 219 81% 39%;
+    --chart-2: 145 70% 31%;
+    --chart-3: 45 100% 51%;
+    --chart-4: 199 70% 45%;
+    --chart-5: 262 60% 55%;
+    --radius: 0.875rem;
+    --font-heading: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --gov-blue: #1351b4;
+    --gov-navy: #071d41;
+    --gov-green: #168821;
+    --gov-yellow: #ffcd07;
+    --gov-surface: #f4f6fa;
+  }
+
+  .dark {
+    --background: 215 45% 8%;
+    --foreground: 0 0% 98%;
+    --card: 215 40% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 215 40% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 219 81% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 30% 18%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 215 30% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 219 81% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}

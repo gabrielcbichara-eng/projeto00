@@ -1,0 +1,126 @@
+{
+  "name": "WalletDocument",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo do documento"
+    },
+    "category": {
+      "type": "string",
+      "title": "Tipo de documento",
+      "enum": [
+        "RG",
+        "CPF",
+        "CNH",
+        "T\u00edtulo de Eleitor",
+        "CTPS",
+        "Certid\u00e3o",
+        "Passaporte",
+        "Outro"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "gray",
+        "red",
+        "gray"
+      ]
+    },
+    "holder_name": {
+      "type": "string",
+      "title": "Nome no documento"
+    },
+    "document_number": {
+      "type": "string",
+      "title": "N\u00famero do documento"
+    },
+    "issuer": {
+      "type": "string",
+      "title": "\u00d3rg\u00e3o emissor"
+    },
+    "issued_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Data de emiss\u00e3o"
+    },
+    "expires_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Validade"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Observa\u00e7\u00f5es"
+    },
+    "front_photo": {
+      "type": "string",
+      "title": "Foto da frente"
+    },
+    "back_photo": {
+      "type": "string",
+      "title": "Foto do verso"
+    },
+    "extra_photo": {
+      "type": "string",
+      "title": "Outra foto"
+    },
+    "qr_photo": {
+      "type": "string",
+      "title": "Foto do QR code"
+    },
+    "photo_rotation": {
+      "type": "number",
+      "title": "Rota\u00e7\u00e3o da primeira foto (graus)"
+    }
+  },
+  "required": [
+    "category",
+    "holder_name",
+    "document_number"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
